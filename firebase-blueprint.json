@@ -1,0 +1,146 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Registered clinicians and medical staff profiles",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "fullName": { "type": "string" },
+        "passwordHash": { "type": "string" },
+        "role": { "type": "string" },
+        "hospital": { "type": "string" }
+      },
+      "required": ["email", "fullName", "passwordHash", "role", "hospital"]
+    },
+    "Patient": {
+      "title": "Patient",
+      "description": "Clinical patient profile and condition status",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fullName": { "type": "string" },
+        "age": { "type": "integer" },
+        "biologicalSex": { "type": "string", "enum": ["Male", "Female", "Other"] },
+        "hospitalName": { "type": "string" },
+        "bedNumber": { "type": "string" },
+        "mrn": { "type": "string" },
+        "status": { "type": "string", "enum": ["Stable", "Critical", "Pending"] },
+        "currentCondition": { "type": "string" }
+      },
+      "required": ["id", "fullName", "age", "biologicalSex", "hospitalName", "bedNumber", "mrn", "status", "currentCondition"]
+    },
+    "LabResult": {
+      "title": "LabResult",
+      "description": "Patient laboratory diagnostic analysis result and imaging findings",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "patientId": { "type": "string" },
+        "testName": { "type": "string" },
+        "resultValue": { "type": "string" },
+        "units": { "type": "string" },
+        "refRange": { "type": "string" },
+        "status": { "type": "string", "enum": ["Normal", "Abnormal", "Pending"] },
+        "collectedAt": { "type": "string" },
+        "category": { "type": "string", "enum": ["Chemistry", "Hematology", "Imaging", "Other"] },
+        "trendPoint": { "type": "integer" },
+        "details": { "type": "string" },
+        "performedBy": { "type": "string" },
+        "comments": { "type": "string" }
+      },
+      "required": ["id", "patientId", "testName", "resultValue", "units", "refRange", "status", "collectedAt", "category"]
+    },
+    "Medication": {
+      "title": "Medication",
+      "description": "Prescribed active medications and courses",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "patientId": { "type": "string" },
+        "name": { "type": "string" },
+        "dosage": { "type": "string" },
+        "form": { "type": "string" },
+        "status": { "type": "string", "enum": ["Ongoing", "Short Term"] },
+        "daysLeft": { "type": "integer" },
+        "frequency": { "type": "string" },
+        "note": { "type": "string" }
+      },
+      "required": ["id", "patientId", "name", "dosage", "form", "status", "frequency", "note"]
+    },
+    "Procedure": {
+      "title": "Procedure",
+      "description": "Scheduled clinic tasks or diagnostic interventions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "patientId": { "type": "string" },
+        "date": { "type": "string" },
+        "title": { "type": "string" },
+        "details": { "type": "string" }
+      },
+      "required": ["id", "patientId", "date", "title", "details"]
+    },
+    "DiagnosisNote": {
+      "title": "DiagnosisNote",
+      "description": "Unstructured clinician findings and diagnosis codes",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "patientId": { "type": "string" },
+        "primaryDiagnosis": { "type": "object" },
+        "secondaryDiagnosis": { "type": "object" },
+        "chiefComplaints": { "type": "object" },
+        "medicalHistory": { "type": "array" },
+        "familyHistory": { "type": "array" }
+      },
+      "required": ["id", "patientId", "primaryDiagnosis", "chiefComplaints", "medicalHistory", "familyHistory"]
+    },
+    "AnatomyAnnotation": {
+      "title": "AnatomyAnnotation",
+      "description": "Visual diagnostic localization markers on high-resolution body mapping chart",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "patientId": { "type": "string" },
+        "name": { "type": "string" },
+        "status": { "type": "string" },
+        "description": { "type": "string" },
+        "popoverText": { "type": "string" },
+        "top": { "type": "string" },
+        "left": { "type": "string" }
+      },
+      "required": ["id", "patientId", "name", "status", "description", "popoverText", "top", "left"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "The active clinicians in the department"
+    },
+    "/patients/{id}": {
+      "schema": "Patient",
+      "description": "Static demographics and bed registration profile"
+    },
+    "/labs/{id}": {
+      "schema": "LabResult",
+      "description": "Clinical specimen analytical results"
+    },
+    "/medications/{id}": {
+      "schema": "Medication",
+      "description": "Active clinician drug prescriptions"
+    },
+    "/procedures/{id}": {
+      "schema": "Procedure",
+      "description": "Scheduled nursing or specialist procedures"
+    },
+    "/notes/{id}": {
+      "schema": "DiagnosisNote",
+      "description": "Primary and secondary diagnosis codes with complaints history"
+    },
+    "/anatomy-annotations/{id}": {
+      "schema": "AnatomyAnnotation",
+      "description": "Anatomical localization disease markers"
+    }
+  }
+}

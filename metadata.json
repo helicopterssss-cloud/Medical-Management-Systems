@@ -1,0 +1,6 @@
+{
+  "name": "Medical Management Systems",
+  "description": "A high-fidelity professional clinical portal for patient list, demographics intake, diagnoses clinical history, lab results metrics tracking, treatment plans, and interactive full-body anatomical organ diagnosis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
